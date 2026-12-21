@@ -1,0 +1,1271 @@
+{
+ "info": {
+  "name": "ServiceLink API",
+  "description": "Run Login first. Postman stores the JWT cookie automatically. Set variables baseUrl, and the ids you copy from responses.",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://localhost:5000/api"
+  },
+  {
+   "key": "categoryId",
+   "value": ""
+  },
+  {
+   "key": "serviceId",
+   "value": ""
+  },
+  {
+   "key": "bookingId",
+   "value": ""
+  },
+  {
+   "key": "providerUserId",
+   "value": ""
+  },
+  {
+   "key": "profileId",
+   "value": ""
+  },
+  {
+   "key": "complaintId",
+   "value": ""
+  },
+  {
+   "key": "userId",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "Auth",
+   "item": [
+    {
+     "name": "Register customer",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/auth/register",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "auth",
+        "register"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Rahul\",\n  \"email\": \"rahul@test.com\",\n  \"password\": \"123456\",\n  \"role\": \"CUSTOMER\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Register provider",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/auth/register",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "auth",
+        "register"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Sita\",\n  \"email\": \"sita@test.com\",\n  \"password\": \"123456\",\n  \"role\": \"SERVICE_PROVIDER\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Login",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/auth/login",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "auth",
+        "login"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"rahul@test.com\",\n  \"password\": \"123456\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Me",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/auth/me",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "auth",
+        "me"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Logout",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/auth/logout",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "auth",
+        "logout"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Categories",
+   "item": [
+    {
+     "name": "List",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/categories",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "categories"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Create (admin)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/categories",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "categories"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Healthcare\",\n  \"description\": \"Future category\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Update (admin)",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/categories/{{categoryId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "categories",
+        "{{categoryId}}"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"description\": \"Updated\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Delete (admin)",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/categories/{{categoryId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "categories",
+        "{{categoryId}}"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Services",
+   "item": [
+    {
+     "name": "Browse with filters",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/services?search=clean&location=Ghaziabad&minPrice=100&maxPrice=2000&rating=4&page=1",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "services?search=clean&location=Ghaziabad&minPrice=100&maxPrice=2000&rating=4&page=1"
+       ]
+      }
+     }
+    },
+    {
+     "name": "One service",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/services/{{serviceId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "services",
+        "{{serviceId}}"
+       ]
+      }
+     }
+    },
+    {
+     "name": "My services (provider)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/services/mine",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "services",
+        "mine"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Create (provider)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/services",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "services"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"categoryId\": \"{{categoryId}}\",\n  \"serviceName\": \"Pipe repair\",\n  \"pricingType\": \"QUOTE\",\n  \"description\": \"Leak fixing\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Update (provider)",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/services/{{serviceId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "services",
+        "{{serviceId}}"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"price\": 700\n}"
+      }
+     }
+    },
+    {
+     "name": "Delete (provider)",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/services/{{serviceId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "services",
+        "{{serviceId}}"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Providers",
+   "item": [
+    {
+     "name": "List approved",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/providers?location=Noida",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "providers?location=Noida"
+       ]
+      }
+     }
+    },
+    {
+     "name": "One provider",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/providers/{{providerUserId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "providers",
+        "{{providerUserId}}"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Reviews of provider",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/providers/{{providerUserId}}/reviews",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "providers",
+        "{{providerUserId}}",
+        "reviews"
+       ]
+      }
+     }
+    },
+    {
+     "name": "My profile (provider)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/providers/profile",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "providers",
+        "profile"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Save profile (provider)",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/providers/profile",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "providers",
+        "profile"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"description\": \"10 years experience\",\n  \"experience\": 10,\n  \"qualifications\": [\n    \"ITI\"\n  ],\n  \"serviceAreas\": [\n    \"Ghaziabad\"\n  ]\n}"
+      }
+     }
+    },
+    {
+     "name": "Set availability (provider)",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/providers/availability",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "providers",
+        "availability"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"availableDays\": [\n    \"MON\",\n    \"TUE\",\n    \"WED\"\n  ],\n  \"timeSlots\": [\n    \"10:00-11:00\",\n    \"11:00-12:00\"\n  ],\n  \"unavailableDates\": []\n}"
+      }
+     }
+    },
+    {
+     "name": "Dashboard (provider)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/providers/dashboard",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "providers",
+        "dashboard"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Bookings",
+   "item": [
+    {
+     "name": "Create (customer)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/bookings",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "bookings"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"serviceId\": \"{{serviceId}}\",\n  \"bookingDate\": \"2026-12-28\",\n  \"timeSlot\": \"10:00-11:00\",\n  \"address\": \"Ghaziabad\",\n  \"categorySpecificDetails\": {\n    \"problemDescription\": \"Tap leaking\"\n  },\n  \"customerRequirements\": \"Morning please\"\n}"
+      }
+     }
+    },
+    {
+     "name": "My bookings",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/bookings/my-bookings",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "bookings",
+        "my-bookings"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Provider bookings",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/bookings/provider-bookings?status=PENDING",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "bookings",
+        "provider-bookings?status=PENDING"
+       ]
+      }
+     }
+    },
+    {
+     "name": "One booking",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/bookings/{{bookingId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "bookings",
+        "{{bookingId}}"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Accept fixed (provider)",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/bookings/{{bookingId}}/status",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "bookings",
+        "{{bookingId}}",
+        "status"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"ACCEPTED\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Send quote (provider)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/bookings/{{bookingId}}/quote",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "bookings",
+        "{{bookingId}}",
+        "quote"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"quotedPrice\": 800\n}"
+      }
+     }
+    },
+    {
+     "name": "Accept quote (customer)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/bookings/{{bookingId}}/accept-quote",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "bookings",
+        "{{bookingId}}",
+        "accept-quote"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Start (provider)",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/bookings/{{bookingId}}/status",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "bookings",
+        "{{bookingId}}",
+        "status"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"IN_PROGRESS\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Generate OTP (customer)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/bookings/{{bookingId}}/generate-otp",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "bookings",
+        "{{bookingId}}",
+        "generate-otp"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Verify OTP (provider)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/bookings/{{bookingId}}/verify-completion",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "bookings",
+        "{{bookingId}}",
+        "verify-completion"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"otp\": \"123456\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Cancel (customer)",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/bookings/{{bookingId}}/status",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "bookings",
+        "{{bookingId}}",
+        "status"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"CANCELLED\"\n}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Reviews and complaints",
+   "item": [
+    {
+     "name": "Create review",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/reviews",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "reviews"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"bookingId\": \"{{bookingId}}\",\n  \"rating\": 5,\n  \"comment\": \"Great work\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Create complaint",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/complaints",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "complaints"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"bookingId\": \"{{bookingId}}\",\n  \"subject\": \"Late arrival\",\n  \"description\": \"Provider came 2 hours late\"\n}"
+      }
+     }
+    },
+    {
+     "name": "My complaints",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/complaints/my-complaints",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "complaints",
+        "my-complaints"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Notifications and profile",
+   "item": [
+    {
+     "name": "Notifications",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/notifications",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "notifications"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Mark all read",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/notifications/read-all",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "notifications",
+        "read-all"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Update profile",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/users/profile",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "users",
+        "profile"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Rahul K\",\n  \"phone\": \"9999999999\",\n  \"address\": \"Delhi\"\n}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Admin",
+   "item": [
+    {
+     "name": "Dashboard",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/admin/dashboard",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "dashboard"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Reports",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/admin/reports",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "reports"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Users",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/admin/users?role=CUSTOMER",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "users?role=CUSTOMER"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Providers",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/admin/providers?status=PENDING",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "providers?status=PENDING"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Approve provider",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/admin/providers/{{profileId}}/verification",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "providers",
+        "{{profileId}}",
+        "verification"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"APPROVED\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Deactivate user",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/admin/users/{{userId}}/status",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "users",
+        "{{userId}}",
+        "status"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"isActive\": false\n}"
+      }
+     }
+    },
+    {
+     "name": "Bookings",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/admin/bookings",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "bookings"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Services",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/admin/services",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "services"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Complaints",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/admin/complaints?status=OPEN",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "complaints?status=OPEN"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Resolve complaint",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/admin/complaints/{{complaintId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "complaints",
+        "{{complaintId}}"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"RESOLVED\",\n  \"adminResponse\": \"Sorry, we spoke to the provider.\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Reviews",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/admin/reviews",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "admin",
+        "reviews"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
